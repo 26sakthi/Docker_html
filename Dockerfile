@@ -1,10 +1,11 @@
 FROM nginx:alpine
 
-# Remove default nginx static assets
-RUN rm -rf /usr/share/nginx/html/*
-
-# Copy your HTML, CSS, JS, and image files into nginx's public folder
+# Copy the application files
 COPY . /usr/share/nginx/html/
 
-# Expose port 80
-EXPOSE 80
+# Configure Nginx to listen on port 3000
+RUN sed -i 's/listen       80;/listen       3000;/' /etc/nginx/conf.d/default.conf
+
+EXPOSE 3000
+
+CMD ["nginx", "-g", "daemon off;"]
