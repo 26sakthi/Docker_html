@@ -1,0 +1,83 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #ffffff;
+    color: #1e293b;
+    display: flex;
+    justify-content: center;
+    padding: 40px 20px;
+}
+
+.container {
+    max-width: 700px;
+    width: 100%;
+    text-align: center;
+}
+
+h1 {
+    color: #2496ed;
+    font-size: 2.2rem;
+    margin-bottom: 20px;
+    letter-spacing: 2px;
+}
+
+p {
+    line-height: 1.6;
+    font-size: 1.05rem;
+    margin-bottom: 16px;
+    text-align: left;
+}
+
+.docker-img {
+    width: 100%;
+    max-width: 650px;
+    height: auto;
+    margin: 24px auto;
+    display: block;
+}
+
+button {
+    background-color: #2496ed;
+    color: #ffffff;
+    border: none;
+    padding: 12px 20px;
+    font-size: 1rem;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+button:hover {
+    background-color: #1a78c2;
+}
+
+#commandsSection {
+    margin-top: 20px;
+    text-align: left;
+    background-color: #f8fafc;
+    padding: 16px 24px;
+    border-radius: 8px;
+    border-left: 4px solid #2496ed;
+}
+
+#commandsSection ul {
+    list-style-position: inside;
+    line-height: 1.9;
+}
+
+code {
+    background-color: #e2e8f0;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-family: Consolas, monospace;
+    font-size: 0.95rem;
+}
+
+.hidden {
+    display: none;
+}

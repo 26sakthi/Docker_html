@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Docker Class</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>DOCKER</h1>
+
+        <p>
+            Docker is an open-source platform that lets you package an application together with everything it needs to run—code, runtime, libraries, and configuration—into a lightweight, portable unit called a container.
+        </p>
+        <p>
+            It solves the classic developer headache: <em>"It works on my machine, but breaks in production."</em> Because a container carries its own isolated environment, it runs identically on your laptop, a teammate's computer, or a cloud server.
+        </p>
+
+        <img 
+            src="docker_image.jpg" 
+            alt="Docker Logo" 
+            class="docker-img"
+        >
+
+        <div class="interactive-box">
+            <button id="toggleBtn">Show Essential Commands</button>
+            <div id="commandsSection" class="hidden">
+                <ul>
+                    <li><code>docker build -t my-app .</code> — Build an image</li>
+                    <li><code>docker pull nginx</code> — Download an image</li>
+                    <li><code>docker run -p 8080:80 nginx</code> — Start a container</li>
+                    <li><code>docker ps</code> — List running containers</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
