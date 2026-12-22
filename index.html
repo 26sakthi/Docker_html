@@ -1,41 +1,118 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Docker Class</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Docker HTML Lab | Live Container</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
 </head>
 <body>
-    <div class="container">
-        <h1>DOCKER</h1>
-
-        <p>
-            Docker is an open-source platform that lets you package an application together with everything it needs to run—code, runtime, libraries, and configuration—into a lightweight, portable unit called a container.
-        </p>
-        <p>
-            It solves the classic developer headache: <em>"It works on my machine, but breaks in production."</em> Because a container carries its own isolated environment, it runs identically on your laptop, a teammate's computer, or a cloud server.
-        </p>
-
-        <img 
-            src="docker_image.jpg" 
-            alt="Docker Logo" 
-            class="docker-img"
-        >
-
-        <div class="interactive-box">
-            <button id="toggleBtn">Show Essential Commands</button>
-            <div id="commandsSection" class="hidden">
-                <ul>
-                    <li><code>docker build -t my-app .</code> — Build an image</li>
-                    <li><code>docker pull nginx</code> — Download an image</li>
-                    <li><code>docker run -p 8080:80 nginx</code> — Start a container</li>
-                    <li><code>docker ps</code> — List running containers</li>
-                </ul>
-            </div>
-        </div>
+  <header class="navbar">
+    <div class="container nav-content">
+      <div class="logo">
+        <span class="logo-dot"></span>
+        <span>Docker<strong>HTML</strong></span>
+      </div>
+      <div class="nav-actions">
+        <span class="status-badge">
+          <span class="pulse"></span> Running on :3000
+        </span>
+        <button id="themeToggle" class="icon-btn" aria-label="Toggle theme" title="Toggle Light/Dark Mode">
+          ☀️
+        </button>
+      </div>
     </div>
+  </header>
 
-    <script src="script.js"></script>
+  <main class="container">
+    <section class="hero">
+      <div class="hero-text">
+        <span class="eyebrow">NGINX • ALPINE • STATIC WEB</span>
+        <h1>Containerized Web App, <span class="accent">Ready to Ship.</span></h1>
+        <p class="subtitle">
+          A lightweight static HTML, CSS, and JavaScript site served via Nginx inside a Docker container and deployed with GitHub Pages.
+        </p>
+        <div class="cta-group">
+          <a href="#commands" class="btn btn-primary">Quick Commands</a>
+          <a href="https://github.com/26sakthi/Docker_html" target="_blank" rel="noopener" class="btn btn-secondary">
+            View on GitHub ↗
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-media">
+        <div class="image-card">
+          <img src="docker_image.jpg" alt="Docker Container Visual" />
+          <div class="image-overlay">
+            <span class="chip">nginx:alpine</span>
+            <span class="chip">Port 3000</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats-grid">
+      <div class="card stat-card">
+        <h3>Base Image</h3>
+        <p class="stat-value">nginx:alpine</p>
+        <span class="stat-note">Lightweight & fast</span>
+      </div>
+      <div class="card stat-card">
+        <h3>Exposed Port</h3>
+        <p class="stat-value">3000</p>
+        <span class="stat-note">Mapped locally</span>
+      </div>
+      <div class="card stat-card">
+        <h3>Live Uptime</h3>
+        <p class="stat-value" id="uptime">00:00:00</p>
+        <span class="stat-note">Session timer</span>
+      </div>
+    </section>
+
+    <section id="commands" class="commands-section">
+      <div class="section-header">
+        <h2>Docker Commands</h2>
+        <p>Click any command to copy it to your clipboard.</p>
+      </div>
+
+      <div class="command-list">
+        <div class="card command-card">
+          <div class="command-meta">
+            <span class="step-label">1. Build Image</span>
+            <button class="copy-btn" data-cmd="docker build -t docker-html .">Copy</button>
+          </div>
+          <code>docker build -t docker-html .</code>
+        </div>
+
+        <div class="card command-card">
+          <div class="command-meta">
+            <span class="step-label">2. Run Container</span>
+            <button class="copy-btn" data-cmd="docker run -d -p 3000:3000 --name my-html-site docker-html">Copy</button>
+          </div>
+          <code>docker run -d -p 3000:3000 --name my-html-site docker-html</code>
+        </div>
+
+        <div class="card command-card">
+          <div class="command-meta">
+            <span class="step-label">3. Stop & Remove</span>
+            <button class="copy-btn" data-cmd="docker rm -f my-html-site">Copy</button>
+          </div>
+          <code>docker rm -f my-html-site</code>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>Built by <strong>Sakthivel R</strong> • Hosted with Docker & GitHub Pages</p>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite">Copied to clipboard!</div>
+
+  <script src="script.js"></script>
 </body>
 </html>
